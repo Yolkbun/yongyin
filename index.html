@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>用印 · 决策小工具</title>
+<meta name="description" content="转盘、抛硬币、今天吃什么、决策矩阵。四个小工具，结果当场盖章，全部在你的浏览器里运行，不联网也不上传。">
+<meta name="theme-color" content="#F2F3EF">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23DE3A2B'/%3E%3Ctext x='32' y='45' font-family='Songti SC,SimSun,serif' font-size='38' fill='%23FFF6F2' text-anchor='middle'%3E决%3C/text%3E%3C/svg%3E">
+<link rel="canonical" href="https://yongyin.yolkbun.me/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yongyin.yolkbun.me/">
+<meta property="og:title" content="用印 · 决策小工具">
+<meta property="og:description" content="转盘、抛硬币、今天吃什么、决策矩阵。结果当场盖章，全部在浏览器里运行。">
+<meta property="og:locale" content="zh_CN">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-tool="wheel">
+<div class="grain" aria-hidden="true"></div>
+
+<header class="bar">
+  <a class="brand" href="#top" aria-label="用印 · 决策小工具，回到顶部">
+    <span class="seal" aria-hidden="true">决</span>
+    <span class="brand-txt"><b>用印</b><i>DECISION DESK</i></span>
+  </a>
+
+  <nav class="tabs" id="tabs" role="tablist" aria-label="选择工具">
+    <span class="tabs-pill" id="tabsPill" aria-hidden="true"></span>
+    <button type="button" role="tab" id="tab-wheel" aria-controls="panel-wheel" aria-selected="true" data-tool="wheel">
+      <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l7 4"/></svg>
+      <span>转盘</span>
+    </button>
+    <button type="button" role="tab" id="tab-coin" aria-controls="panel-coin" aria-selected="false" data-tool="coin">
+      <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><circle cx="12" cy="12" r="3.2"/></svg>
+      <span>硬币</span>
+    </button>
+    <button type="button" role="tab" id="tab-eat" aria-controls="panel-eat" aria-selected="false" data-tool="eat">
+      <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11h16a8 8 0 0 1-16 0Z"/><path d="M9 10.5V8M12 10.5V6.5M15 10.5V8"/></svg>
+      <span>吃什么</span>
+    </button>
+    <button type="button" role="tab" id="tab-matrix" aria-controls="panel-matrix" aria-selected="false" data-tool="matrix">
+      <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M9.5 9.5v10"/></svg>
+      <span>矩阵</span>
+    </button>
+  </nav>
+
+  <div class="bar-actions">
+    <button type="button" class="icon-btn" id="soundToggle" aria-pressed="true" title="关闭音效" aria-label="音效开关">
+      <svg class="i i-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6.5 9H3v6h3.5L11 19V5Z"/><path d="M15 9.5a3.5 3.5 0 0 1 0 5"/><path d="M17.8 7a7 7 0 0 1 0 10"/></svg>
+      <svg class="i i-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6.5 9H3v6h3.5L11 19V5Z"/><path d="m16 10 5 5M21 10l-5 5"/></svg>
+    </button>
+    <a class="ghost-btn" href="#log">档案<span class="badge" id="logCount">0</span></a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <p class="eyebrow"><span class="dot" aria-hidden="true"></span>本地运行 · 不联网 · 不上传</p>
+    <h1 class="hero-title">
+      <span class="line"><span>决定不了的事，</span></span>
+      <span class="line"><span>就交给<em class="hl">手气</em>。</span></span>
+    </h1>
+    <p class="hero-sub">转盘、硬币、今天吃什么、决策矩阵。四个小工具，结果当场盖章，顺手记进档案。</p>
+    <dl class="spec">
+      <div><dt>工具</dt><dd>四件</dd></div>
+      <div><dt>账号</dt><dd>不需要</dd></div>
+      <div><dt>数据</dt><dd>只在本机</dd></div>
+    </dl>
+  </section>
+
+  <section class="desk" id="desk">
+    <div class="stage-card">
+      <div class="stage-head">
+        <div>
+          <h2 id="stageTitle">转盘</h2>
+          <p id="stageDesc">选项摆上去，交给转速。</p>
+        </div>
+        <span class="stage-meta" id="stageMeta">6 个选项</span>
+      </div>
+
+      <div class="stage-body" id="stageBody">
+        <!-- 转盘 -->
+        <section class="tpanel" id="panel-wheel" role="tabpanel" aria-labelledby="tab-wheel">
+          <div class="wheel-wrap">
+            <div class="wheel-pointer" id="wheelPointer" aria-hidden="true"></div>
+            <canvas id="wheelCanvas" aria-label="选项转盘"></canvas>
+          </div>
+          <div class="stage-actions">
+            <button type="button" class="btn btn-primary" id="btnSpin">
+              <span>转一下</span>
+              <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="m13 6 6 6-6 6"/></svg>
+            </button>
+            <button type="button" class="btn btn-quiet" id="btnShuffle">打乱顺序</button>
+          </div>
+        </section>
+
+        <!-- 硬币 -->
+        <section class="tpanel" id="panel-coin" role="tabpanel" aria-labelledby="tab-coin" hidden>
+          <div class="coin-scene">
+            <div class="coin-shadow" id="coinShadow" aria-hidden="true"></div>
+            <div class="coin" id="coin">
+              <div class="coin-face coin-front">
+                <span class="coin-ch">正</span>
+                <span class="coin-en">YES</span>
+              </div>
+              <div class="coin-face coin-back">
+                <span class="coin-ch">反</span>
+                <span class="coin-en">NO</span>
+              </div>
+            </div>
+          </div>
+          <div class="stage-actions">
+            <button type="button" class="btn btn-primary" id="btnFlip">
+              <span>抛一次</span>
+              <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="m13 6 6 6-6 6"/></svg>
+            </button>
+            <button type="button" class="btn btn-quiet" id="btnFlip5">连抛五次</button>
+          </div>
+        </section>
+
+        <!-- 吃什么 -->
+        <section class="tpanel" id="panel-eat" role="tabpanel" aria-labelledby="tab-eat" hidden>
+          <div class="eat">
+            <div class="eat-plate" aria-hidden="true"><i></i></div>
+            <p class="eat-name" id="eatName">还没想好</p>
+            <p class="eat-cat" id="eatCat">勾几个口味，或者直接摇</p>
+            <div class="eat-tags" id="eatTags"></div>
+          </div>
+          <div class="stage-actions">
+            <button type="button" class="btn btn-primary" id="btnEat">
+              <span>摇一道菜</span>
+              <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="m13 6 6 6-6 6"/></svg>
+            </button>
+            <button type="button" class="btn btn-quiet" id="btnEatReset">不要筛选</button>
+          </div>
+        </section>
+
+        <!-- 矩阵 -->
+        <section class="tpanel" id="panel-matrix" role="tabpanel" aria-labelledby="tab-matrix" hidden>
+          <div class="mx-tabs-row">
+            <span class="mx-cap">范本</span>
+            <div class="mx-tabs" id="mxTabs" role="group" aria-label="按场景换一张现成的表"></div>
+          </div>
+          <div class="mx-toolbar">
+            <button type="button" class="btn btn-sm btn-quiet" id="mxAddCol">+ 标准</button>
+            <button type="button" class="btn btn-sm btn-quiet" id="mxAddRow">+ 方案</button>
+            <span class="grow"></span>
+            <button type="button" class="btn btn-primary btn-sm" id="mxAdopt">
+              <span>采纳第一名</span>
+              <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="m13 6 6 6-6 6"/></svg>
+            </button>
+          </div>
+          <p class="mx-scroll-hint">
+            <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16"/><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/></svg>
+            左右滑动，看全部标准
+          </p>
+          <div class="matrix-scroll">
+            <table class="mx" id="mxTable">
+              <thead id="mxHead"></thead>
+              <tbody id="mxBody"></tbody>
+            </table>
+          </div>
+          <p class="hint">点格子改分（1–5，循环），也能用 ↑ ↓ 调。分数按权重加权成 0–100；改过的表再点范本要确认一次，不会白丢。<span class="only-m">手机上左右滑动可看全部标准。</span></p>
+        </section>
+      </div>
+
+      <div class="ticket" id="ticket" data-empty="true">
+        <div class="ticket-main">
+          <div class="ticket-top">
+            <span class="ticket-label">结论</span>
+            <span class="ticket-serial">NO.<b id="ticketNo">——</b></span>
+          </div>
+          <p class="ticket-value" id="ticketValue" aria-live="polite">还没转</p>
+          <p class="ticket-meta" id="ticketMeta">按下「转一下」，让指针替你选。</p>
+        </div>
+        <div class="stamp" id="stamp" aria-hidden="true"><span>已</span><span>定</span></div>
+      </div>
+    </div>
+
+    <aside class="side" id="side">
+      <!-- 转盘侧栏 -->
+      <section class="side-panel" data-for="wheel">
+        <div class="side-head">
+          <h3>选项</h3>
+          <span class="count" id="optCount">6</span>
+        </div>
+        <ul class="opt-list" id="optList"></ul>
+        <div class="side-row">
+          <input class="input" id="optNew" placeholder="再加一个选项" maxlength="14" aria-label="新选项名称">
+          <button type="button" class="btn btn-sm btn-quiet" id="optAdd">加</button>
+        </div>
+        <p class="hint">最多 12 个，再多转盘上就看不清字了。</p>
+
+        <div class="side-head side-head-sub">
+          <h3>抽中次数</h3>
+          <button type="button" class="link" id="statClear">清零</button>
+        </div>
+        <div class="stat-list" id="wheelStats"></div>
+      </section>
+
+      <!-- 硬币侧栏 -->
+      <section class="side-panel" data-for="coin" hidden>
+        <div class="side-head"><h3>正反代表什么</h3></div>
+        <div class="field">
+          <label for="coinA">正面代表</label>
+          <input class="input" id="coinA" maxlength="8" value="去">
+        </div>
+        <div class="field">
+          <label for="coinB">反面代表</label>
+          <input class="input" id="coinB" maxlength="8" value="不去">
+        </div>
+        <p class="hint">写「去 / 不去」「做 / 不做」「买 / 不买」都行，扔出来一眼就懂。</p>
+
+        <div class="side-head side-head-sub">
+          <h3>累计</h3>
+          <button type="button" class="link" id="coinClear">清零</button>
+        </div>
+        <div class="tally-blocks">
+          <div class="tally-block">
+            <span class="tally-k">正</span>
+            <b class="tally-v" id="tallyA">0</b>
+          </div>
+          <div class="tally-block">
+            <span class="tally-k">反</span>
+            <b class="tally-v" id="tallyB">0</b>
+          </div>
+        </div>
+        <div class="split-bar" aria-hidden="true"><i id="splitA"></i><i id="splitB"></i></div>
+        <p class="hint" id="coinNote">还没有数据。</p>
+      </section>
+
+      <!-- 吃什么侧栏 -->
+      <section class="side-panel" data-for="eat" hidden>
+        <div class="side-head">
+          <h3>口味</h3>
+          <button type="button" class="link" id="eatClearTags">清空</button>
+        </div>
+        <div class="chips" id="eatChips"></div>
+        <label class="switch">
+          <input type="checkbox" id="eatAvoid">
+          <span class="switch-ui" aria-hidden="true"></span>
+          <span>避开最近吃过的三道</span>
+        </label>
+        <p class="hint" id="eatHint">勾选的条件要同时满足。没有结果时，少勾一个试试。</p>
+
+        <div class="side-head side-head-sub"><h3>最近吃过</h3></div>
+        <div class="recent" id="eatRecent"><span class="muted">还没有记录</span></div>
+      </section>
+
+      <!-- 矩阵侧栏（矩阵全宽，此栏隐藏） -->
+      <section class="side-panel" data-for="matrix" hidden>
+        <div class="side-head"><h3>说明</h3></div>
+        <p class="hint">标准越重要，权重调得越高。方案在每个标准上打 1–5 分，总分是加权平均，满分 100。</p>
+      </section>
+    </aside>
+  </section>
+
+  <section class="log" id="log">
+    <div class="log-head">
+      <div>
+        <p class="eyebrow">档案</p>
+        <h2>最近的决定</h2>
+      </div>
+      <button type="button" class="btn btn-sm btn-quiet" id="logClear">清空</button>
+    </div>
+    <ol class="log-list" id="logList"></ol>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot-row">
+    <span class="foot-brand"><span class="seal seal-sm" aria-hidden="true">决</span>用印 · DECISION DESK</span>
+    <span>所有计算都在你的浏览器里跑。没有账号，没有服务器，没有上传。</span>
+  </div>
+  <p class="foot-note">随机结果仅供娱乐与助推，人生的重大决定还是自己拿。</p>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/app.js"></script>
+<script src="js/wheel.js"></script>
+<script src="js/coin.js"></script>
+<script src="js/eat.js"></script>
+<script src="js/matrix.js"></script>
+</body>
+</html>
